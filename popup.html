@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 400px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      margin: 0;
+      background-color: #f5f5f7;
+    }
+
+    h3, h4 {
+      color: #1d1d1f;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background-color: #0071e3;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #0077ed;
+    }
+
+    button#clearToken {
+      background-color: #ff3b30;
+    }
+
+    button#clearToken:hover {
+      background-color: #ff453a;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #d2d2d7;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #0071e3;
+      box-shadow: 0 0 0 2px rgba(0,113,227,0.2);
+    }
+
+    .token-container {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-direction: column
+    }
+
+    .token-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .token-display {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 12px;
+      border: 1px solid #d2d2d7;
+      border-radius: 6px;
+      background-color: white;
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #1d1d1f;
+      margin-bottom: 0;
+    }
+
+    .copy-button {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f5f5f7;
+      color: #1d1d1f;
+      border: 1px solid #d2d2d7;
+      transition: all 0.2s;
+    }
+
+    .copy-button:hover {
+      background-color: #e5e5e7;
+      border-color: #8e8e93;
+    }
+
+    .copy-button svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .log-container {
+      height: 200px;
+      overflow-y: auto;
+      padding: 12px;
+      border: 1px solid #d2d2d7;
+      border-radius: 6px;
+      background-color: white;
+      font-family: monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #1d1d1f;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .log-container::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .log-container::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+
+    .log-container::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+
+    .log-container::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+
+    .port-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .port-input {
+      width: 80px;
+      text-align: center;
+    }
+
+    .open-local-button {
+      flex: 1;
+      text-align: center;
+      background-color: #5856d6;
+    }
+
+    .open-local-button:hover {
+      background-color: #5e5ce6;
+    }
+
+    .copy-url-button {
+      width: 44px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #5856d6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .copy-url-button:hover {
+      background-color: #5e5ce6;
+    }
+
+    .copy-url-button svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .check-version-button {
+      width: 100%;
+      text-align: center;
+      background-color: #ff9500;
+    }
+
+    .check-version-button:hover {
+      background-color: #ffaa33;
+    }
+
+    .binding-input {
+          width: 100px;
+          text-align: left;
+        }
+
+    .log-key {
+      font-weight: bold;
+      color: #666;
+    }
+
+    .log-value {
+      color: #0071e3;
+      font-weight: 500;
+    }
+
+    .quick-ports {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .port-tag {
+      padding: 4px 8px;
+      background-color: #f5f5f7;
+      border: 1px solid #d2d2d7;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #1d1d1f;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .port-tag:hover {
+      background-color: #e5e5e7;
+      border-color: #8e8e93;
+    }
+
+    .port-tag.active {
+      background-color: #34c759;
+      color: white;
+      border-color: #34c759;
+    }
+  </style>
+</head>
+<body>
+  <h3>Token 管理器</h3>
+  <div class="button-group" style="display: none;">
+    <button id="getToken">获取线上 Token</button>
+    <button id="setToken">设置本地 Token</button>
+    <button id="clearToken">清除 Token</button>
+  </div>
+  <div class="input-group" style="display: none;">
+    <input type="text" id="tokenInput" placeholder="输入 Token">
+    <button id="setManualToken">设置</button>
+  </div>
+  <div class="token-container">
+    <div class="token-row">
+      <div class="token-display" id="tokenDisplay">暂无 Token</div>
+      <button id="copyToken" class="copy-button" title="复制 Token">
+        <svg viewBox="0 0 24 24">
+          <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="port-group">
+      <span>端口号：</span>
+      <input type="number" id="portInput" class="port-input" value="8080" min="1" max="65535">
+      <span>参数名：</span>
+      <input type="text" id="bindingInput" class="binding-input" value="binding">
+    </div>
+    <div class="quick-ports" id="quickPorts">
+      <span class="port-tag" data-port="8080">8080</span>
+      <span class="port-tag" data-port="8081">8081</span>
+      <span class="port-tag" data-port="8082">8082</span>
+      <span class="port-tag" data-port="3000">3000</span>
+      <span class="port-tag" data-port="8000">8000</span>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button id="openLocal" class="open-local-button">打开本地环境</button>
+      <button id="copyLocalUrl" class="copy-url-button" title="复制链接">
+        <svg viewBox="0 0 24 24">
+          <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+        </svg>
+      </button>
+    </div>
+    <button id="checkVersion" class="check-version-button" style="margin-top: 8px;">查看当前版本</button>
+  </div>
+  <h4>操作日志：</h4>
+  <div class="log-container" id="logContainer"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

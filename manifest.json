@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Token Manager",
+  "version": "1.0",
+  "description": "在线环境和本地环境的 Token 管理工具",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [{
+    "resources": ["injected.js"],
+    "matches": ["<all_urls>"]
+  }]
+}

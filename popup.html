@@ -253,6 +253,22 @@
       color: white;
       border-color: #34c759;
     }
+    .copy-config-button {
+      flex: 1;
+      text-align: center;
+      background-color: #34c759;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.2s;
+    }
+
+    .copy-config-button:hover {
+      background-color: #30d158;
+    }
   </style>
 </head>
 <body>
@@ -288,6 +304,10 @@
       <span class="port-tag" data-port="3000">3000</span>
       <span class="port-tag" data-port="8000">8000</span>
     </div>
+    <div style="display: flex; gap: 8px; margin-top: 8px;">
+      <button id="checkVersion" class="check-version-button" style="flex: 1;">查看当前版本</button>
+      <button id="copyConfig" class="copy-config-button">复制 Config</button>
+    </div>
     <div style="display: flex; gap: 8px;">
       <button id="openLocal" class="open-local-button">打开本地环境</button>
       <button id="copyLocalUrl" class="copy-url-button" title="复制链接">
@@ -296,7 +316,6 @@
         </svg>
       </button>
     </div>
-    <button id="checkVersion" class="check-version-button" style="margin-top: 8px;">查看当前版本</button>
   </div>
   <h4>操作日志：</h4>
   <div class="log-container" id="logContainer"></div>

@@ -183,6 +183,41 @@ document.getElementById('checkVersion').addEventListener('click', async () => {
   }
 });
 
+document.getElementById('copyConfig').addEventListener('click', async () => {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    
+    // 使用 scripting API 在当前页面执行脚本获取 window.Glod
+    const result = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      world: 'MAIN',
+      func: () => {
+        try {
+          if (window.Glod) {
+            return JSON.stringify(window.Glod, null, 2);
+          }
+          return null;
+        } catch (e) {
+          return { error: e.message };
+        }
+      }
+    });
+
+    const configStr = result[0].result;
+    
+    if (configStr && !configStr.error) {
+      await navigator.clipboard.writeText(configStr);
+      addLog('Config (window.Glod) 已复制到剪贴板');
+    } else if (configStr && configStr.error) {
+      addLog(`获取 Config 失败：${configStr.error}`);
+    } else {
+      addLog('当前页面未找到 window.Glod 对象');
+    }
+  } catch (error) {
+    addLog(`复制 Config 失败：${error.message}`);
+  }
+});
+
 chrome.runtime.onMessage.addListener((message) => {
   if (message.type === 'GET_TOKEN_RESULT') {
     if (message.token) {
